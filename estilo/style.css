@@ -1,6 +1,7 @@
 @charset "UTF-8"; 
 
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
 @font-face {
     font-family:'Android';
     src: url("../fontes/idroid.otf") format("opentype");
@@ -8,18 +9,9 @@
 
 }
 
-
-
-body {
-    background-color: var(--cor1);
-    font-family: var(--fonte-padrao);
-}
-
-a.externo::after{
-    content:'\00a0\1F517';
-}
-
-
+/* =========================
+   VARIÁVEIS
+========================= */
 :root{
     --cor0: #C5EBD6;
     --cor1: #8CB89F;
@@ -27,106 +19,115 @@ a.externo::after{
     --cor3: #1D5235;
     --cor4: #08331B;
 
-    --fonte-padrao: arial, verdana , helvetica, sans-serif;
+    --fonte-padrao: arial, verdana, helvetica, sans-serif;
     --fonte-destaque: 'Bebas Neue', sans-serif;
     --fonte-android: 'Android', cursive;
-
-}
-
-div.videos{
-    background-color: #062212;
-    margin: 0px -20px 30px -20px;
-    padding: 20px;
-    padding-bottom: 50%;
-    position: relative;
-    padding-bottom: 55%;
-
-}
-
-div.videos > iframe {
-    position:absolute;
-    top: 5%;
-    left: 5%;
-    width: 90%;
-    height: 90%;
-
 }
 
 
-
-main img.pequena{
-    max-width: 350px;
-    display: block;
-    margin: auto;
-}
-
+/* =========================
+   RESET
+========================= */
 * {
     margin: 0px;
     padding: 0px;
+    box-sizing: border-box;
 }
 
-header{
+/* =========================
+   BODY
+========================= */
+body {
+    background-color: var(--cor1);
+    font-family: 'Inter', Arial, sans-serif;
+}
 
-    background-image: linear-gradient(to bottom, var(--cor2), var(--cor4));
-    min-height: 150px;
+
+/* =========================
+   LINKS
+========================= */
+a.externo::after{
+    content:'\00a0\1F517';
+}
+
+/* =========================
+   HEADER
+========================= */
+header{
+    background: linear-gradient(to bottom, var(--cor2), var(--cor4));
+    min-height: 180px;
     text-align: center;
+    padding: 20px;
+}
+
+header > h1{
+    color: #fff;
+    font-family: var(--fonte-destaque);
+    font-size: 3em;
+    margin-bottom: 10px;
 }
 
 header > p{
     color: #ffffff;
-    font-family: var(--fonte-padrao);
-    font-size: 1.2em;
+    font-size: 1.1em;
     max-width: 600px;
-    padding-right: 10px;
-    padding-left: 10px;
     margin: auto;
-    margin-top: 30px;
-   text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.319);
-
-
+    opacity: 0.9;
 }
+
+/* =========================
+   NAV
+========================= */
+nav{
+    background-color: var(--cor4);
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px;
+
+     position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav > a {
+    color: var(--cor1);
+    padding: 8px 14px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+nav > a:hover{
+    background-color: var(--cor2);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* =========================
+   MAIN
+========================= */
+
+p.centralizado{
+    text-align: center;
+    text-indent: 0;
+}
+
 
 main{
     padding: 20px;
     min-width: 300px;
     max-width: 1000px;
-    margin-bottom: 30px;
     margin: auto;
+    margin-bottom: 30px;
     background-color: white;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.482);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
-}
-nav{
-    padding: 10px;
-    background-color: #08331B;
-    box-shadow: 0px 7px 9px rgba(0, 0, 0, 0.439);
-    display: flex;
-}
+    line-height: 1.9;
 
-nav > a {
-    color: var(--cor1);
-    padding: 10px;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 5px;
-    transition-duration: 0.3s;
-}
-nav > a:hover{
-    background-color: var(--cor1);
-    color: var(--cor4);
     
-}
-
-header > h1{
-    color: #ffffff;
-    font-family: var(--fonte-destaque);
-    padding-top: 40px;
-    margin-bottom: 20px;
-    font-size: 3em;
-    text-shadow: 2px 2px rgba(0, 0, 0, 0.478);
-    font-weight: normal;
-  
 }
 
 main h1{
@@ -135,32 +136,33 @@ main h1{
     font-weight: normal;
     font-size: 1.8em;
 
-}
-main img {
-    width: 100%;
+
+    
 }
 
 main h2{    
     font-family: var(--fonte-android);
-    font-size: 1.3em;
+    
     color: var(--cor3);
-     background-image: linear-gradient(to right,var(--cor1),transparent);
-     text-indent: 8%;
-     font-weight: normal;
+    background-image: linear-gradient(to right,var(--cor1),transparent);
+    text-indent: 8%;
+    font-weight: normal;
+    
+    font-size: 1.05em;
+    margin: 20px 0;
 }
 
 main p{
-    margin: 15px 0px;
+      margin: 18px 0;
     text-align: justify;
     text-indent: 30px;
     font-size: 1em;
-    line-height: 2em;
+    line-height: 2em
 }
 
 main strong{
     color:var(--cor3);
     font-weight:bold;
-    
 }
 
 main a {
@@ -169,38 +171,137 @@ main a {
     color:var(--cor4);
     background-color: #8CB89F;
     padding: 2px 6px;
-
+    border-radius: 4px;
+    transition: 0.2s;
+    
 }
 
 main a:hover{
     text-decoration: underline;
     color: var(--cor2);
+    transform: translateY(-1px);
 }
 
+/* =========================
+   IMAGENS (ZOOM)
+========================= */
+main img {
+    width: 100%;
+    border-radius: 10px;
+    transition: 0.3s;
+    transform: scale(1.02);
+    margin: 10px 0;
+    border-radius: 10px;
+}
+
+
+main img:hover{
+    transform: scale(1.03);
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* imagem pequena */
+main img.pequena{
+    max-width: 350px;
+    display: block;
+    margin: auto;
+}
+
+/* =========================
+   VÍDEO (ZOOM)
+========================= */
+div.videos{
+    background: linear-gradient(135deg, #062212, #0b3a24);
+    margin: 0px -20px 30px -20px;
+    padding: 0;
+    position: relative;
+
+    /* 🔥 controle de tamanho perfeito */
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 16 / 9;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+div.videos:hover{
+    transform: translateY(-5px);
+    box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+div.videos > iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+/* =========================
+   ASIDE (QUER APRENDER MAIS)
+========================= */
 aside{
     background-color: #8CB89F;
-    padding: 10px;
-    border-radius: 10px;
-    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.342);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.25);
 }
 
-
-aside > ul {
-    list-style-type:'\2714\00A0\00A0';
-    list-style-position: inside;
-    columns: 2;
-    
-
-}
-
+/* título */
 aside h3{
-    background-color:var(--cor3);
-    color: #ffffff;
-    padding: 5px;
-    margin: -10px -10px 0px -10px;
-    border-radius: 10px 10px 0px 0px;
+    background-color: var(--cor3);
+    color: #fff;
+    padding: 10px;
+    margin: -15px -15px 15px -15px;
+    border-radius: 12px 12px 0 0;
 }
 
+/* lista em cards */
+aside > ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0;
+}
+
+/* cada item vira um "retângulo" */
+aside > ul > li {
+    background-color: #C5EBD6;
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+/* hover com zoom */
+aside > ul > li:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+/* links dentro dos cards */
+aside > ul > li a {
+    text-decoration: none;
+    color: var(--cor4);
+    font-weight: bold;
+    display: block;
+}
+
+/* responsivo (celular) */
+@media (max-width: 600px){
+    aside > ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   FOOTER
+========================= */
 footer{
     background-color: #062212;
     color: white;
@@ -218,4 +319,25 @@ footer a {
 footer a:hover {
     text-decoration: underline;
     color: #4A8565;
+}
+
+.destaque{
+    background: #C5EBD6;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 5px solid var(--cor3);
+}
+
+@media (max-width: 768px){
+    main{
+        padding: 15px;
+    }
+
+    header > h1{
+        font-size: 2.2em;
+    }
+
+    aside > ul{
+        grid-template-columns: 1fr;
+    }
 }
